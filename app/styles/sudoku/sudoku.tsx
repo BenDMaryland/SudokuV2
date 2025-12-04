@@ -40,6 +40,7 @@ export default function Sudoku() {
 
         // GENERATE BOARD 
         setSudokuBoard(boardMaker())
+        console.log("done")
         // ENSURE VALID 
 
         // REMOVE SOME 
@@ -47,16 +48,16 @@ export default function Sudoku() {
 
     }, [])
 
+    
     function validHandler(boxes: any[][]): boolean {
 
         function hasDuplicates(values: any[]): boolean {
             const filtered = values.filter(val => val !== 0 && val !== '');
-
-            let filterSet = new Set(filtered)
-
-
             return new Set(filtered).size !== filtered.length;
         }
+
+
+
 
         // Check all boxes (already given)
         for (let i = 0; i < 9; i++) {
@@ -75,12 +76,13 @@ export default function Sudoku() {
             if (hasDuplicates(rowValues)) return false;
         }
 
-        // Check all columns
+        //Check all columns
+
         for (let col = 0; col < 9; col++) {
             const colValues: number[] = [];
             for (let box = 0; box < 9; box++) {
-                const boxCol = (col % 3) * 3 + Math.floor(box / 3);
-                const posInBox = Math.floor(col / 3) * 3 + (box % 3);
+                const boxCol = Math.floor(col / 3) + (box % 3) * 3;
+                const posInBox = (col % 3) + Math.floor(box / 3) * 3;
                 colValues.push(boxes[boxCol][posInBox]);
             }
             if (hasDuplicates(colValues)) return false;
@@ -157,7 +159,7 @@ export default function Sudoku() {
                     break
                 }
             }
-            if (f > 2000) {
+            if (f > 900000) {
                 break
             }
             if (!validHandler(boardSolution)) {
@@ -198,126 +200,3 @@ export default function Sudoku() {
 
     )
 }
-
-// function validHandler1(boardArray: any[]) {
-
-//     let hasRepeats
-
-//     //determine if box has any repeates 
-//     for (let i = 0; i < 9; i++) {
-//         const element = boardArray[i];
-//         hasRepeats = element.length !== new Set(element).size;
-//         console.log(hasRepeats)
-//     }
-
-//     for (const i in boardArray) {
-//         for (const e in boardArray[i]) {
-//             console.log(boardArray[i][e])
-
-//             let verticleBoard = boardArray[i][e]
-
-//             // hasRepeats = element.length !== new Set(element).size;
-
-//         }
-//     }
-
-
-
-// }
-// function validHandler2(array) {
-
-//     let row1 = [];
-//     let row2 = [];
-//     let row3 = [];
-//     let row4 = [];
-//     let row5 = [];
-//     let row6 = [];
-//     let row7 = [];
-//     let row8 = [];
-//     let row9 = [];
-
-//     let col1 = [];
-//     let col2 = [];
-//     let col3 = [];
-//     let col4 = [];
-//     let col5 = [];
-//     let col6 = [];
-//     let col7 = [];
-//     let col8 = [];
-//     let col9 = [];
-
-//     let result = true
-
-
-
-//     for (let i = 0; i != 9; i++) {
-
-//         ///checking squares
-//         // console.log(array[0], i)
-//         hasDuplicates(array[i]) && (result = false)
-
-//         for (let e = 0; e != 9; e++) {
-
-//             /// to check Rows we want to check every row3
-//             i < 3 ?
-//                 e < 3 ? (row1 = [...row1, array[i][e]])
-//                     : e < 6 ? (row2 = [...row2, array[i][e]])
-//                         : (row3 = [...row3, array[i][e]])
-//                 : i < 6 ?
-//                     e < 3 ? (row4 = [...row4, array[i][e]])
-//                         : e < 6 ? (row5 = [...row5, array[i][e]])
-//                             : (row6 = [...row6, array[i][e]])
-//                     :
-//                     e < 3 ? (row7 = [...row7, array[i][e]])
-//                         : e < 6 ? (row8 = [...row8, array[i][e]])
-//                             : (row9 = [...row9, array[i][e]]);
-
-//             ///to check columns it's every thrird
-//             i % 3 === 0 ?
-//                 e % 3 === 0 ? (col1 = [...col1, array[i][e]])
-//                     : e % 3 === 1 ? (col2 = [...col2, array[i][e]])
-//                         : (col3 = [...col3, array[i][e]])
-//                 : i % 3 === 1 ?
-//                     e % 3 === 0 ? (col4 = [...col4, array[i][e]])
-//                         : e % 3 === 1 ? (col5 = [...col5, array[i][e]])
-//                             : (col6 = [...col6, array[i][e]])
-//                     :
-//                     e % 3 === 0 ? (col7 = [...col7, array[i][e]])
-//                         : e % 3 === 1 ? (col8 = [...col8, array[i][e]])
-//                             : (col9 = [...col9, array[i][e]]);
-
-//         }
-
-//     }
-
-//     hasDuplicates(col1) && (result = false)
-//     hasDuplicates(col2) && (result = false)
-//     hasDuplicates(col3) && (result = false)
-//     hasDuplicates(col4) && (result = false)
-//     hasDuplicates(col5) && (result = false)
-//     hasDuplicates(col6) && (result = false)
-//     hasDuplicates(col7) && (result = false)
-//     hasDuplicates(col8) && (result = false)
-//     hasDuplicates(col9) && (result = false)
-
-//     hasDuplicates(row1) && (result = false)
-//     hasDuplicates(row2) && (result = false)
-//     hasDuplicates(row3) && (result = false)
-//     hasDuplicates(row4) && (result = false)
-//     hasDuplicates(row5) && (result = false)
-//     hasDuplicates(row6) && (result = false)
-//     hasDuplicates(row7) && (result = false)
-//     hasDuplicates(row8) && (result = false)
-//     hasDuplicates(row9) && (result = false)
-
-
-
-
-
-//     function hasDuplicates(array) {
-//         array = array.filter(string => string != "")
-//         return new Set(array).size !== array.length;
-//     }
-//     //   console.log(result, array)
-//     return result
-// }
