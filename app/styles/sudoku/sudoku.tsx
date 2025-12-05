@@ -39,7 +39,7 @@ export default function Sudoku() {
 
     }, [])
 
-    
+
     function validHandler(boxes: any[][]): boolean {
 
         function hasDuplicates(values: any[]): boolean {
@@ -116,7 +116,7 @@ export default function Sudoku() {
 
     function boardMaker() {
 
-        let boardSolution = [
+        let boardSolution: any[] = [
             ["", "", "", "", "", "", "", "", ""],
             ["", "", "", "", "", "", "", "", ""],
             ["", "", "", "", "", "", "", "", ""],
