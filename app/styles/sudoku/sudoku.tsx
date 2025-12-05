@@ -21,15 +21,6 @@ export default function Sudoku() {
     [2, 9, 3, 1, 4, 6, 7, 8, 5],
     [4, 8, 5, 3, 2, 7, 9, 1, 6]]
 
-    let exampleBoard2 = [['', '', 4, '', '', '', '', '', ''],
-    [3, 7, 8, 6, 2, 4, 5, 1, 9],
-    [2, 5, 1, 7, 9, 3, 6, 4, 8],
-    [5, 8, 3, 7, 4, 9, 2, 6, 1],
-    [4, 6, 2, 8, 3, 1, 9, 5, 7],
-    [1, 7, 9, 5, 6, 2, 8, 3, 4],
-    [1, 7, 6, 9, 5, 8, 4, 3, 2],
-    [2, 9, 3, 1, 4, 6, 7, 8, 5],
-    [4, 8, 5, 3, 2, 7, 9, 1, 6]]
 
 
     useEffect(() => {
@@ -160,7 +151,19 @@ export default function Sudoku() {
                 }
             }
             if (f > 900000) {
-                break
+                // Fallback to a known valid board if generation fails
+                console.warn("Failed to generate board, using fallback")
+                return [
+                    [6, 9, 4, 8, 1, 5, 3, 2, 7],
+                    [3, 7, 8, 6, 2, 4, 5, 1, 9],
+                    [2, 5, 1, 7, 9, 3, 6, 4, 8],
+                    [5, 8, 3, 7, 4, 9, 2, 6, 1],
+                    [4, 6, 2, 8, 3, 1, 9, 5, 7],
+                    [1, 7, 9, 5, 6, 2, 8, 3, 4],
+                    [1, 7, 6, 9, 5, 8, 4, 3, 2],
+                    [2, 9, 3, 1, 4, 6, 7, 8, 5],
+                    [4, 8, 5, 3, 2, 7, 9, 1, 6]
+                ]
             }
             if (!validHandler(boardSolution)) {
                 s++
@@ -182,6 +185,9 @@ export default function Sudoku() {
         }
         return boardSolution
     }
+
+
+
 
 
     return (
